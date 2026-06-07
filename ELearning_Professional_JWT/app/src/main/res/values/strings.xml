@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">elearning</string>
+    <string name="my_profile">My Profile</string>
+    <string name="vyasa_ahmad_hasani">Vyasa Ahmad Hasani</string>
+    <string name="vyasa_email">vyasa@email.com</string>
+    <string name="edit_profile">Edit Profile</string>
+</resources>

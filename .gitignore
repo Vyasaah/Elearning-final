@@ -1,0 +1,86 @@
+# =========================
+# Android / Gradle
+# =========================
+.gradle/
+build/
+*/build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+
+# Android Studio
+.idea/
+*.iml
+.cxx/
+.externalNativeBuild/
+captures/
+.navigation/
+*.hprof
+
+# Keystore / signing
+*.jks
+*.keystore
+keystore.properties
+
+# =========================
+# Kotlin / Java
+# =========================
+*.class
+*.jar
+*.war
+*.ear
+
+# =========================
+# FastAPI / Python
+# =========================
+venv/
+env/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Python package/build files
+dist/
+build/
+*.egg-info/
+
+# =========================
+# Environment / secrets
+# =========================
+.env
+.env.*
+*.env
+
+# =========================
+# Database lokal
+# =========================
+*.db
+*.sqlite
+*.sqlite3
+
+# =========================
+# Upload / generated files
+# =========================
+uploads/
+static/uploads/
+media/
+
+# =========================
+# Logs
+# =========================
+*.log
+logs/
+
+# =========================
+# OS files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# VS Code
+# =========================
+.vscode/
