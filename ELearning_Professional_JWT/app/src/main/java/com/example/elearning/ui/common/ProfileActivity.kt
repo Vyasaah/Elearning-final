@@ -4,14 +4,22 @@ import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
 
 import androidx.appcompat.app.AppCompatActivity
 
+import com.example.elearning.NotificationsActivity
 import com.example.elearning.R
 import com.example.elearning.auth.LoginActivity
 import com.example.elearning.data.SessionManager
+import com.example.elearning.ui.guru.DashboardGuruActivity
+import com.example.elearning.ui.siswa.AssignmentStudentActivity
+import com.example.elearning.ui.siswa.DashboardStudentActivity
+import com.google.android.material.bottomnavigation.BottomNavigationView
 
 class ProfileActivity : AppCompatActivity() {
+
+    private lateinit var bottomNavigationProfile: BottomNavigationView
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,6 +33,7 @@ class ProfileActivity : AppCompatActivity() {
         val tvTokenStatus = findViewById<TextView>(R.id.tvTokenStatus)
         val btnEditProfile = findViewById<Button>(R.id.btnEditProfile)
         val btnLogout = findViewById<Button>(R.id.btnLogout)
+        bottomNavigationProfile = findViewById(R.id.bottomNavigationProfile)
 
         loadProfileData(
             tvName = tvName,
@@ -34,6 +43,8 @@ class ProfileActivity : AppCompatActivity() {
             tvRoleDetail = tvRoleDetail,
             tvTokenStatus = tvTokenStatus
         )
+
+        setupBottomNavigation()
 
         btnEditProfile.setOnClickListener {
             startActivity(
@@ -64,6 +75,10 @@ class ProfileActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
 
+        if (::bottomNavigationProfile.isInitialized) {
+            bottomNavigationProfile.selectedItemId = R.id.nav_profile
+        }
+
         findViewById<TextView?>(R.id.tvName)?.let { tvName ->
             loadProfileData(
                 tvName = tvName,
@@ -73,6 +88,61 @@ class ProfileActivity : AppCompatActivity() {
                 tvRoleDetail = findViewById(R.id.tvRoleDetail),
                 tvTokenStatus = findViewById(R.id.tvTokenStatus)
             )
+        }
+    }
+
+    private fun setupBottomNavigation() {
+        val role = SessionManager.getRole(this).trim().lowercase()
+        bottomNavigationProfile.menu.clear()
+
+        if (role == "guru" || role == "teacher") {
+            bottomNavigationProfile.inflateMenu(R.menu.menu_bottom_guru)
+        } else {
+            bottomNavigationProfile.inflateMenu(R.menu.menu_bottom_student)
+        }
+
+        bottomNavigationProfile.selectedItemId = R.id.nav_profile
+        bottomNavigationProfile.setOnItemSelectedListener { item ->
+            when (item.itemId) {
+                R.id.nav_home -> {
+                    val target = if (role == "guru" || role == "teacher") {
+                        DashboardGuruActivity::class.java
+                    } else {
+                        DashboardStudentActivity::class.java
+                    }
+                    val intent = Intent(this, target)
+                    intent.flags = Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP
+                    startActivity(intent)
+                    true
+                }
+                R.id.nav_assignment -> {
+                    if (role == "guru" || role == "teacher") {
+                        Toast.makeText(
+                            this,
+                            "Pilih kelas terlebih dahulu untuk mengelola tugas.",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                        false
+                    } else {
+                        startActivity(Intent(this, AssignmentStudentActivity::class.java))
+                        false
+                    }
+                }
+                R.id.nav_notification -> {
+                    startActivity(Intent(this, NotificationsActivity::class.java))
+                    false
+                }
+                R.id.nav_students -> {
+                    Toast.makeText(
+                        this,
+                        "Pilih kelas terlebih dahulu untuk melihat siswa.",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    false
+                }
+                R.id.nav_profile -> true
+                else -> false
+            }
         }
     }
 

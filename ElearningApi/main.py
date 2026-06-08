@@ -1120,6 +1120,27 @@ def get_course_assignments(
         Assignment.course_id == course_id
     ).all()
 
+@app.get("/student-assignments/{student_id}")
+def get_student_assignments(
+    student_id: int,
+    db: Session = Depends(get_db)
+):
+    enrollments = db.query(Enrollment).filter(
+        Enrollment.student_id == student_id
+    ).all()
+
+    course_ids = [
+        enrollment.course_id
+        for enrollment in enrollments
+    ]
+
+    if not course_ids:
+        return []
+
+    return db.query(Assignment).filter(
+        Assignment.course_id.in_(course_ids)
+    ).all()
+
 
 # =========================
 # GET SUBMISSIONS

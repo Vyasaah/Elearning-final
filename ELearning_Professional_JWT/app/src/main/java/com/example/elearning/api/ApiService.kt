@@ -102,6 +102,11 @@ interface ApiService {
         @Path("course_id") courseId: Int
     ): List<AssignmentModel>
 
+    @GET("student-assignments/{student_id}")
+    suspend fun getStudentAssignments(
+        @Path("student_id") studentId: Int
+    ): List<AssignmentModel>
+
     @Multipart
     @POST("create-assignment")
     suspend fun createAssignment(

@@ -2,26 +2,40 @@
 <LinearLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/background">
+    android:background="@color/background"
+    android:orientation="vertical">
 
+    <!-- HEADER -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="120dp"
+        android:layout_height="wrap_content"
         android:background="@drawable/bg_header"
-        android:gravity="bottom"
-        android:orientation="vertical"
-        android:paddingHorizontal="24dp"
-        android:paddingBottom="24dp">
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="20dp"
+        android:paddingTop="32dp">
+
+        <ImageView
+            android:id="@+id/btnClose"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/circle_border_blue"
+            android:alpha="0.8"
+            android:clickable="true"
+            android:focusable="true"
+            android:src="@android:drawable/ic_menu_revert"
+            app:tint="@color/white"/>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
             android:text="Buat Tugas"
             android:textColor="@color/white"
-            android:textSize="22sp"
+            android:textSize="20sp"
             android:textStyle="bold"/>
 
     </LinearLayout>
@@ -37,105 +51,158 @@
             android:orientation="vertical"
             android:padding="24dp">
 
+            <!-- TITLE -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
                 android:text="Judul Tugas"
                 android:textColor="@color/textPrimary"
-                android:textSize="13sp"
                 android:textStyle="bold"
-                android:layout_marginBottom="8dp"/>
+                android:textSize="13sp"/>
 
             <EditText
                 android:id="@+id/etTitle"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:hint="Judul tugas..."
-                android:paddingHorizontal="14dp"
                 android:background="@drawable/bg_input_rounded"
-                android:textColor="@color/textPrimary"
-                android:textColorHint="@color/textSecondary"
+                android:hint="Judul tugas..."
+                android:inputType="textCapSentences"
+                android:paddingHorizontal="16dp"
+                android:textColor="@color/borcelle_text"
+                android:textColorHint="@color/borcelle_grey"
                 android:textSize="14sp"/>
 
+            <!-- DESCRIPTION -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Deskripsi"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"
+                android:text="Instruksi"
                 android:textColor="@color/textPrimary"
-                android:textSize="13sp"
                 android:textStyle="bold"
-                android:layout_marginTop="18dp"
-                android:layout_marginBottom="8dp"/>
+                android:textSize="13sp"/>
 
             <EditText
                 android:id="@+id/etDescription"
                 android:layout_width="match_parent"
                 android:layout_height="120dp"
-                android:gravity="top"
-                android:hint="Deskripsi tugas..."
-                android:padding="14dp"
                 android:background="@drawable/bg_input_rounded"
-                android:textColor="@color/textPrimary"
-                android:textColorHint="@color/textSecondary"
+                android:gravity="top"
+                android:hint="Jelaskan detail tugas..."
+                android:inputType="textMultiLine"
+                android:padding="16dp"
+                android:textColor="@color/borcelle_text"
+                android:textColorHint="@color/borcelle_grey"
                 android:textSize="14sp"/>
 
+            <!-- DEADLINE -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"
                 android:text="Batas Waktu"
                 android:textColor="@color/textPrimary"
-                android:textSize="13sp"
                 android:textStyle="bold"
-                android:layout_marginTop="18dp"
-                android:layout_marginBottom="8dp"/>
+                android:textSize="13sp"/>
 
-            <EditText
-                android:id="@+id/etDeadline"
+            <LinearLayout
+                android:id="@+id/btnSetDueDate"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
-                android:hint="Pilih tanggal..."
-                android:paddingHorizontal="14dp"
                 android:background="@drawable/bg_input_rounded"
-                android:textColor="@color/textPrimary"
-                android:textColorHint="@color/textSecondary"
-                android:textSize="14sp"/>
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="16dp">
 
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:src="@android:drawable/ic_menu_my_calendar"
+                    app:tint="@color/primary"/>
+
+                <EditText
+                    android:id="@+id/etDeadline"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:background="@android:color/transparent"
+                    android:clickable="false"
+                    android:focusable="false"
+                    android:hint="Pilih tanggal"
+                    android:textColor="@color/borcelle_text"
+                    android:textColorHint="@color/borcelle_grey"
+                    android:textSize="14sp"/>
+
+            </LinearLayout>
+
+            <!-- SCORE -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="8dp"
                 android:text="Total Poin"
                 android:textColor="@color/textPrimary"
-                android:textSize="13sp"
                 android:textStyle="bold"
-                android:layout_marginTop="18dp"
-                android:layout_marginBottom="8dp"/>
+                android:textSize="13sp"/>
 
             <EditText
-                android:id="@+id/etScore"
+                android:id="@+id/etMaxScore"
                 android:layout_width="match_parent"
                 android:layout_height="52dp"
+                android:background="@drawable/bg_input_rounded"
                 android:hint="100"
                 android:inputType="number"
-                android:paddingHorizontal="14dp"
-                android:background="@drawable/bg_input_rounded"
-                android:textColor="@color/textPrimary"
-                android:textColorHint="@color/textSecondary"
+                android:paddingHorizontal="16dp"
+                android:textColor="@color/borcelle_text"
+                android:textColorHint="@color/borcelle_grey"
                 android:textSize="14sp"/>
 
+            <!-- ATTACHMENT -->
             <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnSave"
+                android:id="@+id/btnPickFile"
+                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:layout_marginTop="32dp"
-                android:text="Simpan Tugas"
+                android:layout_height="52dp"
+                android:layout_marginTop="24dp"
+                android:text="Tambah Lampiran (PDF/Gambar)"
+                android:textColor="@color/borcelle_blue"
                 android:textAllCaps="false"
-                android:textStyle="bold"
-                android:textSize="15sp"
-                app:backgroundTint="@color/primary"
-                app:cornerRadius="14dp"/>
+                app:cornerRadius="12dp"
+                app:icon="@drawable/ic_attachment"
+                app:iconGravity="textStart"
+                app:iconTint="@color/borcelle_blue"
+                app:strokeColor="@color/borcelle_blue"/>
+
+            <TextView
+                android:id="@+id/tvAttachmentName"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="File: -"
+                android:textColor="@color/borcelle_grey"
+                android:visibility="gone"/>
 
         </LinearLayout>
 
     </ScrollView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnCreate"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginHorizontal="24dp"
+        android:layout_marginVertical="16dp"
+        android:text="Buat Tugas"
+        android:textColor="@color/white"
+        android:textStyle="bold"
+        android:textAllCaps="false"
+        android:textSize="15sp"
+        app:backgroundTint="@color/borcelle_blue"
+        app:cornerRadius="14dp"/>
 
 </LinearLayout>
